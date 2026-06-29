@@ -393,6 +393,45 @@
       formId: liveFormId,
       environment: 'prod',
       auth: liveAuth,
+      css: `
+        .tsf-root {
+          --tsf-focus: #2563eb;
+          --tsf-border: #d8e2f0;
+          --tsf-error: #dc2626;
+          --tsf-label: #0f172a;
+          --tsf-muted: #475569;
+          --tsf-bg: #ffffff;
+          --tsf-bg-disabled: #f8fafc;
+          --tsf-radius: 10px;
+          --tsf-gap: 18px;
+          --tsf-input-padding: 10px 12px;
+          --tsf-transition: 150ms ease;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .tsf-root input:focus,
+        .tsf-root select:focus,
+        .tsf-root textarea:focus,
+        .tsf-root [contenteditable]:focus {
+          border-color: #2563eb;
+          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+          outline: none;
+        }
+        .tsf-btn-submit {
+          background: linear-gradient(135deg, #2563eb, #06b6d4);
+          border: none;
+          font-weight: 700;
+          color: #fff;
+        }
+        .tsf-btn-submit:hover {
+          filter: brightness(1.08);
+        }
+        .tsf-btn-reset {
+          border: 1px solid #d8e2f0;
+          color: #0f172a;
+          background: transparent;
+          font-weight: 600;
+        }
+      `,
       onAuthResolved: (auth) => {
         sessionStorage.setItem(
           liveAuthStorageKey,
